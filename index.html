@@ -1,0 +1,1947 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPod OS — Y2K Music Player</title>
+
+<style>
+:root {
+  --shell-a:#fbfbf8;
+  --shell-b:#c9cdd0;
+  --shell-c:#eef0ee;
+  --screen:#d9e5d2;
+  --screen2:#c4d4bd;
+  --ink:#243226;
+  --green:#47714b;
+}
+
+* {
+  box-sizing:border-box;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 19 L9 14 L13 22 L16 20 L12 12 L19 12 Z' fill='%23ffffff' stroke='%232b382d' stroke-width='1.5'/%3E%3C/svg%3E") 4 2, auto;
+}
+
+button,input { cursor:pointer; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 5%,#53606a 0,#242d36 42%,#0c1117 100%);
+  color:#edf1f4;
+  font-family:Verdana,Arial,sans-serif;
+  display:grid;
+  place-items:center;
+  padding:24px 14px;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px);
+}
+
+.stage {
+  width:min(100%,940px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:46px;
+}
+
+.device-wrap {
+  width:370px;
+  flex:none;
+  filter:drop-shadow(0 28px 26px #0009);
+}
+
+.ipod {
+  width:100%;
+  padding:19px 25px 27px;
+  border-radius:35px 35px 42px 42px;
+  background:linear-gradient(112deg,var(--shell-a),var(--shell-b) 45%,var(--shell-c) 70%,#b9bec2);
+  border:1px solid #ffffffc9;
+  box-shadow:inset 0 2px 4px #fff,inset 0 -3px 8px #858b90,0 2px 4px #0007;
+  position:relative;
+  color:#263128;
+  transition:.3s;
+}
+
+.ipod:before {
+  content:"";
+  position:absolute;
+  left:12px;
+  right:12px;
+  top:6px;
+  height:1px;
+  background:#ffffffc9;
+}
+
+.brand {
+  height:31px;
+  text-align:center;
+  font:700 13px Verdana;
+  color:#6d7479;
+  letter-spacing:2px;
+  text-shadow:0 1px #fff;
+}
+
+.brand span { font-size:17px;margin-right:5px; }
+
+.screen-frame {
+  padding:4px;
+  border:1px solid #737a7e;
+  background:linear-gradient(#92999d,#62696d);
+  box-shadow:inset 0 1px 2px #fff,0 1px 1px #fff;
+  border-radius:5px;
+}
+
+.screen {
+  height:265px;
+  background:linear-gradient(135deg,var(--screen),var(--screen2));
+  border:1px solid #64745e;
+  box-shadow:inset 0 0 13px #435b4038;
+  overflow:hidden;
+  color:var(--ink);
+  font-family:Tahoma,Arial,sans-serif;
+  position:relative;
+  animation:screenBoot .5s ease;
+}
+
+@keyframes screenBoot {
+  from { opacity:.2;filter:brightness(1.8); }
+  to { opacity:1;filter:brightness(1); }
+}
+
+.screen:after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(0deg,#ffffff09 0 1px,transparent 1px 3px);
+  mix-blend-mode:screen;
+}
+
+.status {
+  height:21px;
+  background:linear-gradient(#d6e1d1,#aabda4);
+  border-bottom:1px solid #92a48c;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+.battery {
+  height:8px;
+  width:17px;
+  border:1px solid #41533f;
+  border-radius:1px;
+  position:relative;
+}
+
+.battery:after {
+  content:"";
+  position:absolute;
+  right:-3px;
+  top:2px;
+  width:2px;
+  height:3px;
+  background:#41533f;
+}
+
+.battery i {
+  display:block;
+  width:78%;
+  height:100%;
+  background:#41533f;
+}
+
+.screen-content {
+  height:242px;
+  display:flex;
+  flex-direction:column;
+}
+
+.screen-header {
+  height:25px;
+  flex:none;
+  padding:5px 8px;
+  background:linear-gradient(#789777,#456b48);
+  color:#fff;
+  font-weight:bold;
+  font-size:12px;
+  text-shadow:0 -1px #315236;
+  display:flex;
+  justify-content:space-between;
+}
+
+.screen-main {
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  position:relative;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  scrollbar-color:#789777 transparent;
+}
+
+.screen-main::-webkit-scrollbar { width:5px; }
+.screen-main::-webkit-scrollbar-thumb {
+  background:#789777;
+  border-radius:5px;
+}
+
+.menu-row {
+  padding:8px 9px;
+  border-bottom:1px solid #a9b8a2;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+  transition:background .13s ease,transform .13s ease;
+  animation:rowAppear .2s ease both;
+}
+
+@keyframes rowAppear {
+  from { opacity:0;transform:translateY(5px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+.menu-row.selected {
+  background:linear-gradient(#7a9b76,#456c48);
+  color:#fff;
+  text-shadow:0 -1px #315236;
+}
+
+.menu-row:active { transform:scale(.985); }
+.menu-row .arrow { font-size:15px; }
+
+.empty {
+  padding:18px 12px;
+  font-size:11px;
+  line-height:1.6;
+  text-align:center;
+  opacity:.75;
+}
+
+.now {
+  height:100%;
+  padding:10px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.album {
+  width:112px;
+  height:112px;
+  flex:none;
+  border:1px solid #748b70;
+  background:linear-gradient(145deg,#d4c3a5,#6e7860 55%,#344a39);
+  box-shadow:1px 2px 5px #0005;
+  display:grid;
+  place-items:center;
+  color:#f5f2e9;
+  font-size:37px;
+  overflow:hidden;
+}
+
+.album img { width:100%;height:100%;object-fit:cover; }
+
+.track-meta { min-width:0;font-size:11px; }
+.track-meta b {
+  font-size:12px;
+  display:block;
+  margin-bottom:6px;
+  overflow-wrap:anywhere;
+}
+.track-meta span {
+  display:block;
+  color:#52634e;
+  margin:4px 0;
+  overflow-wrap:anywhere;
+}
+
+.screen-progress {
+  position:absolute;
+  bottom:23px;
+  left:10px;
+  right:10px;
+  height:5px;
+  border:1px solid #83957e;
+  background:#b2c2ab;
+  cursor:pointer;
+}
+
+.screen-progress i {
+  display:block;
+  height:100%;
+  width:0;
+  background:#3c6441;
+}
+
+.time-row {
+  position:absolute;
+  bottom:7px;
+  left:10px;
+  right:10px;
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  color:#52634e;
+}
+
+.wheel {
+  width:225px;
+  height:225px;
+  margin:22px auto 0;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#fff 0,#f2f3f3 38%,#d6d9db 77%,#b8bdc1 100%);
+  border:1px solid #b7bcc0;
+  box-shadow:inset 0 2px 5px #fff,inset 0 -4px 8px #9da3a7,0 2px 3px #fff;
+  position:relative;
+  display:grid;
+  place-items:center;
+  touch-action:none;
+  user-select:none;
+  transition:filter .15s ease;
+}
+
+.wheel.spinning {
+  filter:brightness(1.08);
+}
+
+.wheel:after {
+  content:"";
+  position:absolute;
+  inset:7px;
+  border-radius:50%;
+  border:1px solid #ffffffa6;
+  pointer-events:none;
+}
+
+.center {
+  width:77px;
+  height:77px;
+  border-radius:50%;
+  border:1px solid #b3b8bb;
+  background:linear-gradient(145deg,#f7f8f8,#d8dbdd);
+  box-shadow:inset 0 1px 3px #fff,0 2px 5px #8888;
+  cursor:pointer;
+  transition:transform .12s,box-shadow .12s;
+  z-index:2;
+}
+
+.center:active {
+  transform:scale(.94);
+  box-shadow:inset 0 2px 5px #999;
+}
+
+.wlabel {
+  position:absolute;
+  color:#858b90;
+  font:bold 10px Verdana;
+  letter-spacing:1px;
+  pointer-events:none;
+}
+
+.wmenu { top:21px; }
+.wprev { left:15px;top:105px; }
+.wnext { right:15px;top:105px; }
+.wplay { bottom:21px;font-size:9px; }
+
+.model-stamp {
+  text-align:center;
+  margin-top:14px;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#777e83;
+  text-shadow:0 1px #fff;
+}
+
+.volume-indicator {
+  position:absolute;
+  z-index:4;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.8);
+  width:135px;
+  padding:13px 10px;
+  background:#e8eee4ee;
+  border:1px solid #71836d;
+  box-shadow:0 4px 15px #0004;
+  border-radius:5px;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .15s,transform .15s;
+  color:#293a2c;
+  font-size:11px;
+}
+
+.volume-indicator.show {
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.volume-track {
+  height:7px;
+  background:#b4c4ad;
+  border:1px solid #82957d;
+  margin-top:9px;
+  overflow:hidden;
+}
+
+.volume-track i {
+  display:block;
+  height:100%;
+  width:80%;
+  background:#47714b;
+  transition:width .1s;
+}
+
+.side { max-width:360px; }
+.eyebrow { font-size:9px;letter-spacing:3px;color:#9ba8b5; }
+
+.side h1 {
+  font-size:34px;
+  line-height:1.02;
+  letter-spacing:-1.5px;
+  margin:10px 0;
+}
+
+.side p {
+  font-size:12px;
+  line-height:1.7;
+  color:#bdc6cf;
+}
+
+.chips {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+
+.chip {
+  border:1px solid #5a6571;
+  color:#cbd2d9;
+  border-radius:3px;
+  padding:6px 8px;
+  font-size:10px;
+  background:#202832;
+}
+
+.tip {
+  font-size:10px!important;
+  color:#8996a3!important;
+  margin-top:17px;
+}
+
+.modal-shade {
+  position:fixed;
+  inset:0;
+  background:#080c10cc;
+  display:none;
+  place-items:center;
+  padding:18px;
+  z-index:10;
+}
+
+.modal-shade.open { display:grid; }
+
+.dialog {
+  width:min(390px,100%);
+  background:#dce7d6;
+  color:#253326;
+  border:4px ridge #9ca69a;
+  padding:13px;
+  box-shadow:0 18px 60px #000b;
+  font-family:Tahoma,Arial;
+  animation:dialogIn .2s ease;
+}
+
+@keyframes dialogIn {
+  from { opacity:0;transform:scale(.94); }
+  to { opacity:1;transform:scale(1); }
+}
+
+.dialog-head {
+  font-weight:bold;
+  background:linear-gradient(#759574,#456c48);
+  color:white;
+  padding:7px;
+  margin:-3px -3px 12px;
+  font-size:12px;
+}
+
+.dialog p { font-size:11px;line-height:1.5; }
+
+.fields { display:grid;gap:8px; }
+
+.fields input,.fields select {
+  width:100%;
+  padding:8px;
+  border:1px inset #9ba99a;
+  background:#f4f7f1;
+  color:#263226;
+  font-size:12px;
+}
+
+.dialog-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:7px;
+  margin-top:12px;
+}
+
+.retro-btn {
+  background:linear-gradient(#f9faf7,#c9d2c5);
+  border:1px solid #879387;
+  padding:7px 11px;
+  color:#29372b;
+  font-size:11px;
+  box-shadow:0 1px 1px #fff;
+}
+
+.hidden-file { display:none; }
+
+.yt-holder {
+  position:fixed;
+  left:-100px;
+  top:-100px;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  opacity:0;
+}
+
+.full-player {
+  position:fixed;
+  inset:0;
+  background:radial-gradient(ellipse at 50% 20%,#27323e,#080c12 70%);
+  z-index:8;
+  display:none;
+  padding:18px;
+  overflow:auto;
+}
+
+.full-player.open { display:block; }
+
+.full-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #34404d;
+  padding:8px 4px 17px;
+  color:#d9e0e7;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.full-grid {
+  min-height:80vh;
+  display:grid;
+  grid-template-columns:minmax(220px,350px) minmax(280px,500px);
+  gap:40px;
+  justify-content:center;
+  align-items:center;
+}
+
+.full-cover {
+  width:min(32vw,330px);
+  aspect-ratio:1;
+  background:linear-gradient(145deg,#c3c4a9,#52694f);
+  display:grid;
+  place-items:center;
+  font-size:90px;
+  box-shadow:0 20px 60px #0009;
+  overflow:hidden;
+}
+
+.full-cover img { width:100%;height:100%;object-fit:cover; }
+
+.full-info h2 {
+  font-size:clamp(24px,4vw,42px);
+  margin:8px 0;
+}
+
+.full-info p { color:#aab5c0;font-size:13px; }
+
+.full-controls {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin:20px 0;
+}
+
+.full-controls button {
+  border:0;
+  border-radius:50%;
+  width:43px;
+  height:43px;
+}
+
+.full-controls .big { width:55px;height:55px; }
+
+@media(max-width:760px) {
+  .stage { flex-direction:column;gap:24px; }
+  .side { text-align:center; }
+  .side p { max-width:350px;margin:auto; }
+  .chips { justify-content:center; }
+  .full-grid {
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:25px;
+    padding:35px 0;
+  }
+  .full-cover { width:min(65vw,280px);margin:auto; }
+  .full-controls { justify-content:center; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stage" id="stage">
+
+  <div class="device-wrap">
+    <main class="ipod" id="ipod">
+
+      <div class="brand"><span>●</span> iPod</div>
+
+      <div class="screen-frame">
+        <section class="screen">
+
+          <div class="status">
+            <span id="statusLabel">iPod</span>
+            <span id="clock">--:--</span>
+            <span class="battery"><i></i></span>
+          </div>
+
+          <div class="screen-content">
+            <div class="screen-header">
+              <span id="screenTitle">Main Menu</span>
+              <span id="screenCount"></span>
+            </div>
+            <div class="screen-main" id="screenMain"></div>
+          </div>
+
+          <div class="volume-indicator" id="volumeIndicator">
+            <b>VOLUME <span id="volumeNumber">80</span>%</b>
+            <div class="volume-track"><i id="volumeFill"></i></div>
+          </div>
+
+        </section>
+      </div>
+
+      <div class="wheel" id="wheel">
+        <span class="wlabel wmenu">MENU</span>
+        <span class="wlabel wprev">◀◀</span>
+        <span class="wlabel wnext">▶▶</span>
+        <span class="wlabel wplay">▶ ❚❚</span>
+        <button class="center" id="centerButton" aria-label="Select"></button>
+      </div>
+
+      <div class="model-stamp" id="modelStamp">20 GB · CLICK WHEEL</div>
+
+    </main>
+  </div>
+
+  <aside class="side">
+    <div class="eyebrow">DIGITAL MUSIC PLAYER · EST. 2001-2008</div>
+    <h1>Welcome back<br>to the click wheel.</h1>
+    <p>A little Y2K time capsule. Your music, playlists, YouTube imports, volume, equalizer, models and shell colors all live inside the iPod.</p>
+    <div class="chips">
+      <span class="chip">Y2K UI</span>
+      <span class="chip">CLICK WHEEL</span>
+      <span class="chip">LOCAL LIBRARY</span>
+      <span class="chip">FULL PLAYER MODE</span>
+    </div>
+    <p class="tip">Scroll with the wheel. Spin it while playing to change volume. Use MENU to go back, the center button to select, or your keyboard to navigate.</p>
+  </aside>
+
+</div>
+
+<input class="hidden-file" id="filePicker" type="file" accept="audio/*" multiple>
+
+<div class="modal-shade" id="dialogShade">
+  <div class="dialog">
+    <div class="dialog-head" id="dialogTitle">iPod</div>
+    <div id="dialogBody"></div>
+    <div class="dialog-actions">
+      <button class="retro-btn" id="dialogCancel">Cancel</button>
+      <button class="retro-btn" id="dialogOK">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="full-player" id="fullPlayer">
+  <div class="full-top">
+    <span>♫ iPOD MUSIC</span>
+    <button class="retro-btn" id="closeFull">EXIT FULL PLAYER ✕</button>
+  </div>
+
+  <div class="full-grid">
+    <div class="full-cover" id="fullCover">♫</div>
+    <div class="full-info">
+      <div class="eyebrow">NOW PLAYING</div>
+      <h2 id="fullSong">Nothing playing</h2>
+      <p id="fullArtist">Add music from the iPod menu</p>
+
+      <div class="screen-progress" id="fullSeek" style="position:relative;left:auto;right:auto;bottom:auto;height:6px">
+        <i id="fullProgress"></i>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#aab5c0;margin-top:7px">
+        <span id="fullElapsed">0:00</span>
+        <span id="fullDuration">0:00</span>
+      </div>
+
+      <div class="full-controls">
+        <button id="fullPrev">◀◀</button>
+        <button class="big" id="fullToggle">▶</button>
+        <button id="fullNext">▶▶</button>
+      </div>
+
+      <div style="font-size:11px;color:#aab5c0">
+        VOLUME <input id="fullVol" type="range" min="0" max="100" value="80">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="yt-holder"><div id="ytPlayer"></div></div>
+<audio id="audio"></audio>
+
+<script>
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+
+const models = {
+  classic:{
+    name:'iPod Classic',
+    stamp:'20 GB · CLICK WHEEL',
+    shell:['#fbfbf8','#c9cdd0','#eef0ee'],
+    screen:['#d9e5d2','#c4d4bd']
+  },
+  classicblack:{
+    name:'iPod Classic U2',
+    stamp:'U2 SPECIAL EDITION · 20 GB',
+    shell:['#4c5054','#171b1e','#353a3e'],
+    screen:['#d9e5d2','#c4d4bd']
+  },
+  mini:{
+    name:'iPod mini',
+    stamp:'4 GB · MINI CLICK WHEEL',
+    shell:['#b7d8e9','#4e91b5','#a7cde0'],
+    screen:['#e0e9d9','#c7d7bf']
+  },
+  nano:{
+    name:'iPod nano',
+    stamp:'2 GB · ULTRA THIN',
+    shell:['#f7f7f3','#b9bec1','#e7e9e8'],
+    screen:['#d9e5d2','#c4d4bd']
+  },
+  nano2:{
+    name:'iPod nano (2nd gen)',
+    stamp:'8 GB · COLOR ALUMINUM',
+    shell:['#f2c3d1','#bd6686','#e9a9bb'],
+    screen:['#e4eadb','#cad8c1']
+  },
+  shuffle:{
+    name:'iPod shuffle',
+    stamp:'1 GB · SHUFFLE EDITION',
+    shell:['#c6e0b4','#70a05b','#acd093'],
+    screen:['#e6eddd','#cfdec6']
+  },
+  touch:{
+    name:'iPod touch',
+    stamp:'8 GB · MULTI-TOUCH ERA',
+    shell:['#d6d8da','#777f86','#bfc3c6'],
+    screen:['#e4e9e7','#cbd8d5']
+  }
+};
+
+let model='classic';
+let tracks=[];
+let current=0;
+let playing=false;
+let shuffle=false;
+let repeat=false;
+let volume=80;
+let view='menu';
+let selected=0;
+let stack=[];
+let dialogAction=null;
+let yt=null;
+let ytReady=false;
+let activeType='none';
+let favorites=new Set();
+let recent=[];
+let queue=[];
+let eqPreset='Flat';
+let shellColor='silver';
+let volumeTimer=null;
+let pointerAngle=null;
+let wheelMoved=false;
+let wheelAccumulator=0;
+
+const menuItems = [
+  ['Now Playing','now'],
+  ['Music','music'],
+  ['Playlists','playlists'],
+  ['Artists','artists'],
+  ['Albums','albums'],
+  ['Recently Played','recent'],
+  ['Favorites','favorites'],
+  ['YouTube','youtube'],
+  ['Add Music','import'],
+  ['Search','search'],
+  ['Equalizer','eq'],
+  ['Settings','settings'],
+  ['Full Player','full']
+];
+
+function esc(s) {
+  return String(s||'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function fmt(s) {
+  return Number.isFinite(s)
+    ? Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+    : '0:00';
+}
+
+function applyModel() {
+  const m=models[model];
+
+  ['--shell-a','--shell-b','--shell-c'].forEach((k,i)=>{
+    document.documentElement.style.setProperty(k,m.shell[i]);
+  });
+
+  document.documentElement.style.setProperty('--screen',m.screen[0]);
+  document.documentElement.style.setProperty('--screen2',m.screen[1]);
+
+  $('modelStamp').textContent=m.stamp;
+
+  $('ipod').style.borderRadius =
+    model==='mini' ? '25px' :
+    model==='touch' ? '23px' :
+    '35px 35px 42px 42px';
+
+  $('ipod').style.width =
+    model==='mini' ? '340px' :
+    model==='touch' ? '350px' :
+    '370px';
+}
+
+function currentTrack() {
+  return tracks[current];
+}
+
+function duration() {
+  return activeType==='youtube' && ytReady
+    ? yt.getDuration()
+    : audio.duration;
+}
+
+function time() {
+  return activeType==='youtube' && ytReady
+    ? yt.getCurrentTime()
+    : audio.currentTime;
+}
+
+function isPlaying() {
+  return activeType==='youtube' && ytReady
+    ? yt.getPlayerState()===1
+    : !audio.paused;
+}
+
+function updateProgress() {
+  const d=duration();
+  const t=time();
+  const pct=d ? t/d*100 : 0;
+
+  ['screenProgress','fullProgress'].forEach(id=>{
+    const el=$(id);
+    if(el) el.style.width=pct+'%';
+  });
+
+  if($('elapsed')) $('elapsed').textContent=fmt(t);
+  if($('duration')) $('duration').textContent=fmt(d);
+
+  $('fullElapsed').textContent=fmt(t);
+  $('fullDuration').textContent=fmt(d);
+  $('fullToggle').textContent=isPlaying()?'❚❚':'▶';
+}
+
+function setScreen(title,html,count='') {
+  $('screenTitle').textContent=title;
+  $('screenCount').textContent=count;
+  $('screenMain').innerHTML=html;
+  $('screenMain').scrollTop=0;
+}
+
+function go(v) {
+  stack.push(view);
+  view=v;
+  selected=0;
+  render();
+}
+
+function back() {
+  if(stack.length) view=stack.pop();
+  else view='menu';
+
+  selected=0;
+  render();
+}
+
+function row(label,sub='',action='',right='›') {
+  return `<div class="menu-row" data-action="${esc(action)}">
+    <span>${esc(label)}${sub?`<small style="display:block;opacity:.7;font-size:9px;margin-top:3px">${esc(sub)}</small>`:''}</span>
+    <span class="arrow">${right}</span>
+  </div>`;
+}
+
+function selectRow(index) {
+  const rows=[...$('screenMain').querySelectorAll('.menu-row')];
+
+  if(!rows.length) return;
+
+  selected=Math.max(0,Math.min(index,rows.length-1));
+
+  rows.forEach((r,i)=>{
+    r.classList.toggle('selected',i===selected);
+  });
+
+  const active=rows[selected];
+
+  if(active) {
+    const main=$('screenMain');
+    const top=active.offsetTop;
+    const bottom=top+active.offsetHeight;
+
+    if(top<main.scrollTop) {
+      main.scrollTo({top:top,behavior:'smooth'});
+    } else if(bottom>main.scrollTop+main.clientHeight) {
+      main.scrollTo({
+        top:bottom-main.clientHeight,
+        behavior:'smooth'
+      });
+    }
+  }
+
+  $('screenCount').textContent=`${selected+1}/${rows.length}`;
+}
+
+function bindRows() {
+  const rows=[...$('screenMain').querySelectorAll('.menu-row')];
+
+  rows.forEach((r,i)=>{
+    r.addEventListener('click',()=>{
+      selectRow(i);
+      activate(r.dataset.action);
+    });
+  });
+
+  selectRow(Math.min(selected,rows.length-1));
+}
+
+function render() {
+  $('statusLabel').textContent=model==='touch'?'iPod touch':'iPod';
+
+  let t=currentTrack();
+
+  if(view==='menu') {
+    setScreen('iPod',
+      menuItems.map(x=>row(x[0],'',x[1])).join(''),
+      `${selected+1}/${menuItems.length}`
+    );
+    bindRows();
+  }
+
+  else if(view==='now') {
+    if(!t) {
+      setScreen('Now Playing',
+        '<div class="empty">Nothing is playing.<br><br>Import music or add a YouTube video from the menu.</div>'
+      );
+    } else {
+      setScreen('Now Playing',`
+        <div class="now">
+          <div class="album">${t.art?`<img src="${esc(t.art)}">`:'♫'}</div>
+          <div class="track-meta">
+            <b>${esc(t.title)}</b>
+            <span>${esc(t.artist)}</span>
+            <span>${esc(t.album||'Unknown Album')}</span>
+            <span>${esc(t.sourceLabel||'Local music')}</span>
+          </div>
+        </div>
+        <div class="screen-progress" id="screenProgress"><i></i></div>
+        <div class="time-row">
+          <span id="elapsed">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      `);
+
+      $('screenProgress').addEventListener('click',seek);
+    }
+  }
+
+  else if([
+    'music','artists','albums','favorites','recent','queue','playlist'
+  ].includes(view)) {
+
+    let list=tracks.map((x,i)=>({x,i}));
+
+    if(view==='favorites') {
+      list=list.filter(o=>favorites.has(o.i));
+    }
+
+    if(view==='recent') {
+      list=recent.map(i=>({x:tracks[i],i})).filter(o=>o.x);
+    }
+
+    if(view==='artists') {
+      list=list.filter((o,i,a)=>
+        a.findIndex(z=>z.x.artist===o.x.artist)===i
+      );
+    }
+
+    if(view==='albums') {
+      list=list.filter((o,i,a)=>
+        a.findIndex(z=>z.x.album===o.x.album)===i
+      );
+    }
+
+    if(view==='playlist') {
+      list=list.filter(o=>queue.includes(o.i));
+    }
+
+    if(view==='queue') {
+      list=queue.map(i=>({x:tracks[i],i})).filter(o=>o.x);
+    }
+
+    setScreen(
+      view==='music'?'Songs':view[0].toUpperCase()+view.slice(1),
+      list.length
+        ? list.map(o=>row(
+            view==='artists'?o.x.artist:
+            view==='albums'?o.x.album||'Unknown Album':
+            o.x.title,
+            o.x.artist,
+            String(o.i)
+          )).join('')
+        : '<div class="empty">Nothing here yet. Add tracks to your library.</div>',
+      `${list.length} ITEMS`
+    );
+
+    bindRows();
+  }
+
+  else if(view==='playlists') {
+    setScreen('Playlists',
+      row('Favorites','Your liked songs','favorites')+
+      row('Up Next','Your play queue','queue')+
+      row('Create playlist','Make a new playlist','createPlaylist')
+    );
+    bindRows();
+  }
+
+  else if(view==='youtube') {
+    setScreen('YouTube',`
+      <div style="padding:10px;font-size:11px">Paste a YouTube video URL:</div>
+      <div style="padding:0 9px">
+        <input id="ytUrlInput" placeholder="youtube.com/watch?v=..." style="width:100%;padding:8px;border:1px inset #91a18b;background:#f3f7ef;color:#263326">
+      </div>
+      ${row('Import YouTube video','Fetch title and channel details','ytImport')}
+      <div class="empty">Playback uses YouTube's embedded player and is subject to YouTube availability and restrictions.</div>
+    `);
+    bindRows();
+  }
+
+  else if(view==='import') {
+    setScreen('Add Music',
+      row('Import multiple audio files','Select as many songs as you want','pickFiles')+
+      row('Import YouTube video','Paste a video link','youtube')+
+      row('Edit current track details','Change title, artist or album','editCurrent')
+    );
+    bindRows();
+  }
+
+  else if(view==='search') {
+    setScreen('Search',`
+      <div style="padding:10px">
+        <input id="searchInput" placeholder="Search songs or artists..." style="width:100%;padding:8px;background:#f3f7ef;border:1px inset #91a18b;color:#263326">
+      </div>
+      <div id="searchResults"></div>
+    `);
+    $('searchInput').addEventListener('input',searchTracks);
+  }
+
+  else if(view==='eq') {
+    const presets=['Flat','Pop','Rock','Hip-Hop','Electronic','Acoustic','Vocal'];
+
+    setScreen('Equalizer',
+      presets.map(p=>row(
+        p,
+        p===eqPreset?'Selected preset':'',
+        `eq:${p}`,
+        p===eqPreset?'✓':'›'
+      )).join('')
+    );
+
+    bindRows();
+  }
+
+  else if(view==='settings') {
+    setScreen('Settings',
+      row('iPod model',models[model].name,'models')+
+      row('Shell color','Choose a finish','colors')+
+      row('Volume',volume+'%','volume')+
+      row('Shuffle',shuffle?'On':'Off','shuffle',shuffle?'✓':'○')+
+      row('Repeat',repeat?'On':'Off','repeat',repeat?'✓':'○')+
+      row('Fullscreen player','Spotify-style layout','full')+
+      row('About this iPod','Y2K edition','about')
+    );
+    bindRows();
+  }
+
+  else if(view==='models') {
+    setScreen('Choose Model',
+      Object.keys(models).map(k=>row(
+        models[k].name,
+        models[k].stamp,
+        `model:${k}`,
+        k===model?'✓':'›'
+      )).join('')
+    );
+    bindRows();
+  }
+
+  else if(view==='colors') {
+    const cols=[
+      ['Silver','#d5d8d8'],
+      ['Blue','#70a9cf'],
+      ['Pink','#df91ac'],
+      ['Green','#91b985'],
+      ['Gold','#d7b15e'],
+      ['Black','#292e34'],
+      ['Purple','#a48bc9'],
+      ['Orange','#dc8b63']
+    ];
+
+    setScreen('Shell Color',
+      cols.map(c=>row(
+        c[0],
+        '',
+        `color:${c[0].toLowerCase()}`,
+        c[1]===shellColor?'✓':'●'
+      )).join('')
+    );
+
+    bindRows();
+  }
+
+  else if(view==='volume') {
+    setScreen('Volume',`
+      <div style="padding:15px 10px;font-size:12px">
+        Volume: <b id="volText">${volume}%</b>
+        <input id="volRange" type="range" min="0" max="100" value="${volume}" style="width:100%;accent-color:#47714b;margin-top:15px">
+      </div>
+      ${row('Mute','Set volume to zero','mute')}
+    `);
+
+    $('volRange').addEventListener('input',e=>setVolume(e.target.value));
+    bindRows();
+  }
+
+  else if(view==='full') {
+    openFull();
+    back();
+    return;
+  }
+
+  else if(view==='about') {
+    setScreen('About',`
+      <div class="empty">
+        ${models[model].name}<br>
+        Y2K Music Player<br>
+        Inspired by portable music players of the early 2000s.
+      </div>
+    `);
+  }
+
+  updateNowPlayingUI();
+}
+
+function activate(a) {
+  if(!a) return;
+
+  if(a.startsWith('model:')) {
+    model=a.split(':')[1];
+    applyModel();
+    view='settings';
+    render();
+    return;
+  }
+
+  if(a.startsWith('color:')) {
+    shellColor=a.split(':')[1];
+
+    const map={
+      silver:['#fbfbf8','#c9cdd0','#eef0ee'],
+      blue:['#d6eafa','#7daed2','#c1dced'],
+      pink:['#ffe0e9','#df91ac','#f6cad8'],
+      green:['#e2f0d9','#91b985','#d0e5c8'],
+      gold:['#fff0c7','#d7b15e','#f2dba2'],
+      black:['#707780','#20252c','#4b535d'],
+      purple:['#e6ddf5','#a48bc9','#d0c0e7'],
+      orange:['#ffe0c8','#dc8b63','#f4c1a0']
+    };
+
+    map[shellColor].forEach((v,i)=>{
+      document.documentElement.style.setProperty(
+        ['--shell-a','--shell-b','--shell-c'][i],v
+      );
+    });
+
+    view='settings';
+    render();
+    return;
+  }
+
+  if(a.startsWith('eq:')) {
+    eqPreset=a.slice(3);
+    view='eq';
+    render();
+    return;
+  }
+
+  if(a==='now') {
+    view='now';
+    render();
+    return;
+  }
+
+  if([
+    'music','artists','albums','favorites','recent','queue',
+    'playlist','playlists','youtube','import','search','eq',
+    'settings','models','colors','volume','about'
+  ].includes(a)) {
+    go(a);
+    return;
+  }
+
+  if(a==='full') { openFull();return; }
+
+  if(a==='pickFiles') {
+    $('filePicker').click();
+    return;
+  }
+
+  if(a==='ytImport') { importYouTube();return; }
+  if(a==='editCurrent') { editCurrent();return; }
+
+  if(a==='createPlaylist') {
+    openDialog(
+      'Create Playlist',
+      '<p>Playlist support is currently represented by Up Next and Favorites.</p>',
+      null
+    );
+    return;
+  }
+
+  if(a==='shuffle') { shuffle=!shuffle;render();return; }
+  if(a==='repeat') { repeat=!repeat;render();return; }
+  if(a==='mute') { setVolume(0);render();return; }
+
+  const i=Number(a);
+  if(Number.isInteger(i)&&tracks[i]) playTrack(i);
+}
+
+function updateNowPlayingUI() {
+  if(view==='now') {
+    const d=duration();
+    const t=time();
+    const pct=d?t/d*100:0;
+    const bar=$('screenProgress');
+
+    if(bar) bar.firstElementChild.style.width=pct+'%';
+    if($('elapsed')) $('elapsed').textContent=fmt(t);
+    if($('duration')) $('duration').textContent=fmt(d);
+  }
+}
+
+function playTrack(i) {
+  if(!tracks.length) return;
+
+  stopActive();
+  current=(i+tracks.length)%tracks.length;
+
+  const t=currentTrack();
+  activeType=t.type;
+
+  if(t.type==='file') {
+    audio.src=t.url;
+    audio.play().catch(()=>{});
+  } else if(t.type==='youtube') {
+    ensureYT();
+    if(ytReady) yt.loadVideoById(t.videoId);
+  }
+
+  recent.unshift(current);
+  recent=[...new Set(recent)].slice(0,30);
+
+  render();
+}
+
+function stopActive() {
+  if(activeType==='youtube'&&ytReady) yt.pauseVideo();
+  if(activeType==='file') audio.pause();
+}
+
+function nextTrack() {
+  if(!tracks.length) return;
+
+  let i;
+
+  if(queue.length) {
+    i=queue.shift();
+  } else if(shuffle&&tracks.length>1) {
+    do {
+      i=Math.floor(Math.random()*tracks.length);
+    } while(i===current);
+  } else {
+    i=(current+1)%tracks.length;
+  }
+
+  playTrack(i);
+}
+
+function prevTrack() {
+  if(activeType==='file'&&audio.currentTime>3) {
+    audio.currentTime=0;
+    return;
+  }
+
+  if(activeType==='youtube'&&ytReady&&yt.getCurrentTime()>3) {
+    yt.seekTo(0,true);
+    return;
+  }
+
+  playTrack(current-1);
+}
+
+function toggle() {
+  if(!tracks.length) return;
+
+  if(activeType==='youtube') {
+    if(!ytReady) return;
+
+    if(yt.getPlayerState()===1) yt.pauseVideo();
+    else yt.playVideo();
+  } else if(activeType==='file') {
+    if(audio.paused) audio.play().catch(()=>{});
+    else audio.pause();
+  }
+
+  updateProgress();
+}
+
+function seek(e) {
+  const r=e.currentTarget.getBoundingClientRect();
+  const p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+
+  if(activeType==='file'&&audio.duration) {
+    audio.currentTime=p*audio.duration;
+  } else if(activeType==='youtube'&&ytReady&&yt.getDuration()) {
+    yt.seekTo(p*yt.getDuration(),true);
+  }
+}
+
+function setVolume(v) {
+  volume=Math.max(0,Math.min(100,Number(v)));
+
+  audio.volume=volume/100;
+
+  if(ytReady) yt.setVolume(volume);
+
+  if($('volText')) $('volText').textContent=volume+'%';
+  $('volumeNumber').textContent=volume;
+  $('volumeFill').style.width=volume+'%';
+
+  $('fullVol').value=volume;
+}
+
+function showVolume() {
+  const indicator=$('volumeIndicator');
+
+  indicator.classList.add('show');
+
+  clearTimeout(volumeTimer);
+
+  volumeTimer=setTimeout(()=>{
+    indicator.classList.remove('show');
+  },900);
+}
+
+function changeVolume(amount) {
+  setVolume(volume+amount);
+  showVolume();
+}
+
+function openDialog(title,body,action) {
+  $('dialogTitle').textContent=title;
+  $('dialogBody').innerHTML=body;
+  $('dialogShade').classList.add('open');
+  dialogAction=action;
+}
+
+function closeDialog() {
+  $('dialogShade').classList.remove('open');
+  dialogAction=null;
+}
+
+$('dialogCancel').onclick=closeDialog;
+
+$('dialogOK').onclick=()=>{
+  if(dialogAction) dialogAction();
+  closeDialog();
+};
+
+function editCurrent() {
+  const t=currentTrack();
+
+  if(!t) {
+    openDialog('No track selected',
+      '<p>Play a track first, then you can edit its details.</p>',
+      null
+    );
+    return;
+  }
+
+  openDialog('Edit Track Details',`
+    <div class="fields">
+      <input id="dTitle" value="${esc(t.title)}" placeholder="Song title">
+      <input id="dArtist" value="${esc(t.artist)}" placeholder="Artist">
+      <input id="dAlbum" value="${esc(t.album)}" placeholder="Album">
+    </div>
+  `,()=>{
+    t.title=$('dTitle').value;
+    t.artist=$('dArtist').value;
+    t.album=$('dAlbum').value;
+    render();
+  });
+}
+
+function importYouTube() {
+  const input=$('ytUrlInput');
+  const url=input?.value.trim();
+
+  if(!url) {
+    openDialog('YouTube Import',
+      '<p>Paste a YouTube video URL first.</p>',
+      null
+    );
+    return;
+  }
+
+  const id=getVideoId(url);
+
+  if(!id) {
+    openDialog('Invalid URL',
+      '<p>That does not look like a valid YouTube video URL.</p>',
+      null
+    );
+    return;
+  }
+
+  let data={
+    type:'youtube',
+    videoId:id,
+    title:'YouTube video',
+    artist:'Unknown creator',
+    album:'YouTube',
+    art:`https://img.youtube.com/vi/${id}/hqdefault.jpg`,
+    sourceLabel:'YouTube'
+  };
+
+  fetch('https://www.youtube.com/oembed?url='+
+    encodeURIComponent('https://www.youtube.com/watch?v='+id)+
+    '&format=json'
+  )
+  .then(r=>r.ok?r.json():null)
+  .then(d=>{
+    if(d) {
+      data.title=d.title||data.title;
+      data.artist=d.author_name||data.artist;
+      data.art=d.thumbnail_url||data.art;
+    }
+    showMetadataDialog(data);
+  })
+  .catch(()=>showMetadataDialog(data));
+}
+
+function showMetadataDialog(data) {
+  openDialog('Add Track to Library',`
+    <p>Review the imported details before saving.</p>
+    <div class="fields">
+      <input id="dTitle" value="${esc(data.title)}" placeholder="Song title">
+      <input id="dArtist" value="${esc(data.artist)}" placeholder="Artist name">
+      <input id="dAlbum" value="${esc(data.album)}" placeholder="Album">
+    </div>
+  `,()=>{
+    data.title=$('dTitle').value.trim()||'Untitled';
+    data.artist=$('dArtist').value.trim()||'Unknown Artist';
+    data.album=$('dAlbum').value.trim()||'Unknown Album';
+
+    tracks.push(data);
+    playTrack(tracks.length-1);
+  });
+}
+
+function getVideoId(url) {
+  try {
+    let u=new URL(url);
+
+    if(u.hostname.includes('youtu.be')) return u.pathname.slice(1);
+
+    if(u.hostname.includes('youtube.com')) {
+      return u.searchParams.get('v')||
+        u.pathname.split('/').filter(Boolean).pop();
+    }
+  } catch {}
+
+  return null;
+}
+
+function ensureYT() {
+  if(window.YT&&YT.Player) {
+    makeYT();
+    return;
+  }
+
+  if(!$('yt-api')) {
+    let s=document.createElement('script');
+    s.id='yt-api';
+    s.src='https://www.youtube.com/iframe_api';
+    document.head.appendChild(s);
+  }
+}
+
+window.onYouTubeIframeAPIReady=makeYT;
+
+function makeYT() {
+  if(yt) return;
+
+  yt=new YT.Player('ytPlayer',{
+    height:'1',
+    width:'1',
+    videoId:'',
+    playerVars:{playsinline:1,controls:0,rel:0},
+    events:{
+      onReady:()=>{
+        ytReady=true;
+        yt.setVolume(volume);
+
+        if(activeType==='youtube'&&currentTrack()) {
+          yt.loadVideoById(currentTrack().videoId);
+        }
+      },
+      onStateChange:e=>{
+        if(e.data===0) {
+          if(repeat) {
+            yt.seekTo(0,true);
+            yt.playVideo();
+          } else {
+            nextTrack();
+          }
+        }
+      }
+    }
+  });
+}
+
+function searchTracks() {
+  const q=$('searchInput').value.toLowerCase();
+
+  const found=tracks.map((t,i)=>({t,i})).filter(o=>
+    (o.t.title+' '+o.t.artist+' '+o.t.album).toLowerCase().includes(q)
+  );
+
+  $('searchResults').innerHTML=
+    found.map(o=>row(o.t.title,o.t.artist,String(o.i))).join('')||
+    '<div class="empty">No matches.</div>';
+
+  const rows=[...$('searchResults').querySelectorAll('.menu-row')];
+
+  rows.forEach(r=>{
+    r.onclick=()=>playTrack(Number(r.dataset.action));
+  });
+}
+
+/* BATCH MUSIC IMPORT */
+
+$('filePicker').addEventListener('change',e=>{
+  const files=[...e.target.files].filter(f=>f.type.startsWith('audio/'));
+
+  if(!files.length) return;
+
+  const artist=prompt('Artist for these songs? Leave blank if you want to edit later.','')||'Unknown Artist';
+  const album=prompt('Album name for these songs?','')||'Unknown Album';
+
+  const imported=files.map(f=>({
+    type:'file',
+    url:URL.createObjectURL(f),
+    title:f.name.replace(/\.[^.]+$/,''),
+    artist:artist,
+    album:album,
+    sourceLabel:'Local file'
+  }));
+
+  tracks.push(...imported);
+
+  const firstNewTrack=tracks.length-imported.length;
+
+  $('filePicker').value='';
+
+  openDialog(
+    'Music Imported',
+    `<p>Successfully added <b>${imported.length}</b> song(s) to your library.</p><p>Your music is ready to play.</p>`,
+    ()=>{
+      playTrack(tracks.length-1);
+    }
+  );
+});
+
+/* FULL PLAYER */
+
+function openFull() {
+  $('fullPlayer').classList.add('open');
+
+  if(document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(()=>{});
+  }
+
+  updateFull();
+}
+
+function closeFull() {
+  $('fullPlayer').classList.remove('open');
+
+  if(document.fullscreenElement) {
+    document.exitFullscreen().catch(()=>{});
+  }
+}
+
+function updateFull() {
+  const t=currentTrack();
+
+  $('fullSong').textContent=t?.title||'Nothing playing';
+  $('fullArtist').textContent=t?.artist||'Add music from the iPod menu';
+  $('fullCover').innerHTML=t?.art
+    ? `<img src="${esc(t.art)}">`
+    : '♫';
+
+  updateProgress();
+}
+
+$('closeFull').onclick=closeFull;
+
+$('fullPlayer').addEventListener('click',e=>{
+  if(e.target.id==='fullPrev') prevTrack();
+  if(e.target.id==='fullNext') nextTrack();
+  if(e.target.id==='fullToggle') toggle();
+  if(e.target.id==='fullSeek') seek(e);
+});
+
+$('fullVol').addEventListener('input',e=>setVolume(e.target.value));
+
+/* CENTER BUTTON */
+
+$('centerButton').onclick=()=>{
+  if(view==='menu') {
+    activate(menuItems[selected][1]);
+    return;
+  }
+
+  const rows=[...$('screenMain').querySelectorAll('.menu-row')];
+
+  if(rows[selected]) {
+    activate(rows[selected].dataset.action);
+    return;
+  }
+
+  if(view==='now') toggle();
+  else if(view==='youtube') importYouTube();
+  else if(view==='import') $('filePicker').click();
+};
+
+/* CLICK WHEEL ROTATION */
+
+function getAngle(e) {
+  const r=$('wheel').getBoundingClientRect();
+  const x=e.clientX-r.left-r.width/2;
+  const y=e.clientY-r.top-r.height/2;
+
+  return Math.atan2(y,x)*180/Math.PI;
+}
+
+function normalizeAngle(d) {
+  while(d>180) d-=360;
+  while(d<-180) d+=360;
+  return d;
+}
+
+function wheelStep(direction) {
+  if(view==='now'&&currentTrack()) {
+    changeVolume(direction*2);
+    return;
+  }
+
+  if(view==='menu') {
+    selectRow((selected+direction+menuItems.length)%menuItems.length);
+    return;
+  }
+
+  const rows=[...$('screenMain').querySelectorAll('.menu-row')];
+
+  if(rows.length) {
+    selectRow(Math.max(0,Math.min(rows.length-1,selected+direction)));
+  } else {
+    const main=$('screenMain');
+    main.scrollBy({top:direction*35,behavior:'smooth'});
+  }
+}
+
+$('wheel').addEventListener('pointerdown',e=>{
+  if(e.target.id==='centerButton') return;
+
+  pointerAngle=getAngle(e);
+  wheelMoved=false;
+  wheelAccumulator=0;
+
+  $('wheel').setPointerCapture(e.pointerId);
+});
+
+$('wheel').addEventListener('pointermove',e=>{
+  if(pointerAngle===null) return;
+  if(e.target.id==='centerButton') return;
+
+  const next=getAngle(e);
+  const diff=normalizeAngle(next-pointerAngle);
+
+  pointerAngle=next;
+  wheelAccumulator+=diff;
+
+  if(Math.abs(diff)>1) {
+    wheelMoved=true;
+    $('wheel').classList.add('spinning');
+  }
+
+  while(Math.abs(wheelAccumulator)>=12) {
+    const direction=wheelAccumulator>0?1:-1;
+
+    wheelStep(direction);
+    wheelAccumulator-=direction*12;
+  }
+});
+
+function endWheel() {
+  pointerAngle=null;
+  $('wheel').classList.remove('spinning');
+}
+
+$('wheel').addEventListener('pointerup',endWheel);
+$('wheel').addEventListener('pointercancel',endWheel);
+
+$('wheel').addEventListener('click',e=>{
+  if(e.target.id==='centerButton') return;
+  if(wheelMoved) {
+    wheelMoved=false;
+    return;
+  }
+
+  const r=e.currentTarget.getBoundingClientRect();
+  const x=e.clientX-r.left-r.width/2;
+  const y=e.clientY-r.top-r.height/2;
+
+  if(Math.abs(y)>Math.abs(x)) {
+    if(y<0) {
+      if(view==='now') go('menu');
+      else wheelStep(-1);
+    } else {
+      if(view==='now') toggle();
+      else wheelStep(1);
+    }
+  } else if(x<0) {
+    prevTrack();
+  } else {
+    nextTrack();
+  }
+});
+
+/* SCREEN CLICK NAVIGATION */
+
+$('screenMain').addEventListener('click',e=>{
+  const r=e.target.closest('.menu-row');
+
+  if(r) {
+    const rows=[...$('screenMain').querySelectorAll('.menu-row')];
+    selected=rows.indexOf(r);
+    activate(r.dataset.action);
+  }
+});
+
+/* MOUSE WHEEL NAVIGATION */
+
+$('screenMain').addEventListener('wheel',e=>{
+  const rows=[...$('screenMain').querySelectorAll('.menu-row')];
+
+  if(!rows.length) return;
+
+  e.preventDefault();
+
+  const direction=e.deltaY>0?1:-1;
+  selectRow(Math.max(0,Math.min(rows.length-1,selected+direction)));
+},{passive:false});
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener('keydown',e=>{
+  const dialogOpen=$('dialogShade').classList.contains('open');
+
+  if(dialogOpen) {
+    if(e.key==='Escape'||e.key==='Backspace') {
+      e.preventDefault();
+      closeDialog();
+    }
+    return;
+  }
+
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+
+  if(e.code==='Space') {
+    e.preventDefault();
+    toggle();
+  }
+
+  if(e.key==='ArrowDown') {
+    e.preventDefault();
+    wheelStep(1);
+  }
+
+  if(e.key==='ArrowUp') {
+    e.preventDefault();
+    wheelStep(-1);
+  }
+
+  if(e.key==='ArrowRight') {
+    e.preventDefault();
+    nextTrack();
+  }
+
+  if(e.key==='ArrowLeft') {
+    e.preventDefault();
+    prevTrack();
+  }
+
+  if(e.key==='Enter') {
+    e.preventDefault();
+
+    const rows=[...$('screenMain').querySelectorAll('.menu-row')];
+
+    if(view==='menu') {
+      activate(menuItems[selected][1]);
+    } else if(rows[selected]) {
+      activate(rows[selected].dataset.action);
+    } else if(view==='now') {
+      toggle();
+    }
+  }
+
+  if(e.key==='Backspace'||e.key==='Escape') {
+    e.preventDefault();
+
+    if($('fullPlayer').classList.contains('open')) {
+      closeFull();
+    } else {
+      back();
+    }
+  }
+
+  if(e.key==='m'||e.key==='M') {
+    e.preventDefault();
+    back();
+  }
+});
+
+/* AUDIO EVENTS */
+
+audio.addEventListener('timeupdate',()=>{
+  updateProgress();
+  updateNowPlayingUI();
+});
+
+audio.addEventListener('loadedmetadata',updateProgress);
+audio.addEventListener('play',updateProgress);
+audio.addEventListener('pause',updateProgress);
+
+audio.addEventListener('ended',()=>{
+  if(repeat) {
+    audio.currentTime=0;
+    audio.play();
+  } else {
+    nextTrack();
+  }
+});
+
+/* CLOCK */
+
+function clock() {
+  $('clock').textContent=new Date().toLocaleTimeString([],{
+    hour:'2-digit',
+    minute:'2-digit'
+  });
+}
+
+setInterval(()=>{
+  clock();
+  updateProgress();
+  updateFull();
+},1000);
+
+/* STARTUP */
+
+setVolume(80);
+applyModel();
+render();
+clock();
+
+</script>
+</body>
+</html>
